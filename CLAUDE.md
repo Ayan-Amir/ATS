@@ -1,0 +1,4 @@
+- **Backend:** `.cursor/skills/backend/` — use the skill that matches the task.
+- **Frontend:** `.cursor/skills/frontend/`
+- **Small, focused changes:** `.cursor/rules/ponytail-lazy-senior-dev.mdc`
+- **Setup, auth, Infisical, PRD:** `docs/` and [README.md](README.md)

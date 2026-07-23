@@ -1,0 +1,116 @@
+# Role default permissions. Group names match ats.users.constants.
+# Permission IDs are the CATS Permission Matrix MODULE.ACTION values in
+# lowercase (see ats/core/permission_operations.py). Seeded in
+# ats/core/migrations/0005_sync_permission_matrix.py, 0008_seed_ta_manager_role.py,
+# 0009_merge_ta_lead_into_ta_manager.py (which retired the "Talent
+# Acquisition Lead" role into "Talent Acquisition Manager"), and
+# 0010_grant_manage_all_to_ta_manager.py. Catalog entries with no role grant
+# are omitted — deny-by-default.
+"Hiring Manager":
+  - tpl.view
+  - jor.view_own
+  - jor.create
+  - jor.edit_draft
+  - jor.submit
+  - post.view
+  - kan.view
+  - app.view_assigned
+  - app.view_ai_score
+  - app.view_resume
+  - app.view_assessment
+  - scr.view_all
+  - ntf.view
+  - ntf.manage_prefs
+"Talent Acquisition Manager":
+  - tpl.view
+  - jor.view_own
+  - jor.create
+  - jor.edit_draft
+  - jor.submit
+  - post.view
+  - kan.view
+  - app.view_assigned
+  - app.view_ai_score
+  - app.view_resume
+  - app.view_assessment
+  - scr.view_all
+  - ntf.view
+  - ntf.manage_prefs
+  - bdg.manage
+  - jor.view_all
+  - jor.manage_all
+  - jor.approve
+  - jor.request_revision
+  - jor.assign_recruiter
+  - post.edit
+  - post.configure_stages
+  - post.close
+  - post.reopen
+  - app.view_all
+  - app.download_resume
+  - kan.manage
+  - int.view_avail
+  - ofr.view
+  - ref.view_all
+  - ref.manage_queue
+  - rpt.view_dashboard
+  - rpt.view_funnel
+  - rpt.view_time_hire
+  - rpt.view_source
+  - rpt.view_recruiter_perf
+  - rpt.export
+  - aud.view
+  - aud.export
+  - sys.view_settings
+  - sys.edit_cooldown
+  - sys.manage_roles
+"Recruiter":
+  - jor.view_own
+  - jor.view_all
+  - jor.assign_interviewer
+  - post.view
+  - post.edit
+  - post.configure_stages
+  - post.close
+  - post.reopen
+  - app.view_assigned
+  - app.view_ai_score
+  - app.view_resume
+  - app.view_assessment
+  - app.download_resume
+  - kan.view
+  - kan.manage
+  - int.view_avail
+  - int.book_slot
+  - int.cancel_interview
+  - int.reschedule
+  - scr.view_all
+  - obd.trigger_request
+  - obd.view_docs
+  - obd.mark_complete
+  - ofr.create
+  - ofr.view
+  - ofr.edit
+  - ofr.withdraw
+  - rpt.view_dashboard
+  - ntf.view
+  - ntf.manage_prefs
+"Interviewer":
+  - int.manage_own_avail
+  - scr.submit_own
+  - scr.view_own
+  - app.view_assigned
+  - app.view_resume
+  - app.view_assessment
+  - ntf.view
+  - ntf.manage_prefs
+"Employee":
+  - ref.submit
+  - ref.view_own
+  - ntf.view
+  - ntf.manage_prefs
+"Candidate":
+  - portal.job_browse
+  - portal.application_submit
+  - portal.document_upload
+  - portal.application_track

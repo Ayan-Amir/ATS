@@ -1,0 +1,44 @@
+---
+description: CATS design system — fonts, colours, and Tailwind token usage for staff and career frontends.
+globs: frontend/**/*.{tsx,ts,css},career-frontend/**/*.{tsx,ts,css},design-system/**/*
+alwaysApply: false
+---
+
+# CATS design system
+
+Source of truth: repo root `design-system/tokens.css` (aligned with the CATS Figma/HTML design system).
+
+## Fonts
+
+- **UI text:** DM Sans (`font-sans`) — weights 400, 500, 600, 700.
+- **Utility labels only:** JetBrains Mono (`font-mono`) — eyebrows, table headers, badges, codes, metadata. Not for body copy.
+- Fonts load via `@fontsource/*` imports in each app’s `src/index.css` (after `tailwindcss`). **Do not** add Google Fonts `<link>` or `@import` from fonts.googleapis.com.
+
+## Colours (Tailwind)
+
+Use semantic CATS utilities from `design-system/tailwind-theme.css`. **Never** hardcode hex/rgb in components.
+
+| Role | Tailwind examples | Notes |
+|------|-------------------|--------|
+| Accent / primary CTA | `bg-red`, `text-red`, `border-red`, hover `bg-red-press` | **Only accent colour.** ≤ ~10% of a screen. Not large fills or decoration. |
+| Text | `text-ink`, `text-ink-2`, `text-ink-3`, `text-ink-4` | Primary → placeholder/disabled |
+| Borders / surfaces | `border-line`, `bg-surface`, `bg-surface-2`, `bg-cats-white` | `cats-white` / `cats-black` avoid clashing with Tailwind `white`/`black` scales |
+| Status | `text-success`, `bg-success-tint`, `border-success-line`, etc. | Muted; must not compete with red |
+| Avatars | `bg-av-1` … `bg-av-5`, `text-av-ink` | Neutrals only — never red |
+
+## Brand law
+
+- **Cogent Red** is the only UI accent. Interactive signals, highlights, primary CTAs.
+- **No** amber/orange as UI accents.
+- **No** red as large background fills or decorative blocks.
+- Focus rings: `ring-red-ring` / token `--red-ring` (see design-system `components.css` when porting patterns).
+
+## shadcn / legacy vars
+
+`--primary`, `--background`, etc. in each app’s `src/index.css` are **not** remapped to CATS yet. For new UI, prefer CATS utilities above. Remap shadcn semantics in a dedicated pass.
+
+## When adding tokens
+
+1. Add CSS custom property in `design-system/tokens.css`.
+2. Expose via `--color-*` or `--font-*` in `design-system/tailwind-theme.css`.
+3. Import order in app `index.css`: `tailwindcss` → `@fontsource/*` → `tokens.css` → `tailwind-theme.css` → existing app theme.

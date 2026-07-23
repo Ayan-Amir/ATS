@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(cat | sed -n 's/.*\"file_path\"[[:space:]]*:[[:space:]]*\"\\([^\"]*\\)\".*/\\1/p'); case \"$f\" in *.ts|*.tsx|*.js|*.jsx|*.py) case \"$f\" in *frontend/*) d=frontend;; *) d=backend;; esac; printf '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"additionalContext\":\"Repo coding standard: before editing this %s code, read and follow the most relevant skill under .cursor/skills/%s/ (pick the one whose description matches this task). Apply it even for small changes.\"}}' \"$d\" \"$d\";; esac",
+            "statusMessage": "Checking .cursor/skills convention…"
+          }
+        ]
+      }
+    ]
+  }
+}

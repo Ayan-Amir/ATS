@@ -1,0 +1,1210 @@
+/* ============================================================
+   CATS — Cogent Labs Applicant Tracking System
+   components.css — reusable component styles
+   ------------------------------------------------------------
+   Requires: tokens.css (custom properties) + fonts.css.
+   Every value references a token. No hardcoded colours/radii.
+
+   Sections
+     0.  Base / reset
+     1.  Typography helpers (eyebrow, headings, text)
+     2.  Buttons (+ Google sign-in)
+     3.  Form fields (input, select, search, textarea, toggle, label)
+     4.  Badges / status pills
+     5.  Tri-state control (Inherit / Grant / Revoke)
+     6.  Tables
+     7.  Cards (+ stat cards)
+     8.  Avatars
+     9.  App shell (sidebar + top bar)
+     10. Auth split layout
+     11. Two-step confirmation modal
+   ============================================================ */
+
+/* ============================================================
+   0. BASE / RESET
+   ============================================================ */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: var(--sans);
+	font-size: var(--fs-body);
+	line-height: var(--lh-body);
+	font-weight: var(--fw-regular);
+	color: var(--ink);
+	background: var(--white);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+/* Shared focus-visible treatment: red ring, never default outline.
+   Applied per-component, but this is the canonical recipe. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 var(--ring-w) var(--red-ring);
+}
+
+svg {
+	display: block;
+}
+
+/* Icons: 1.5px geometric line icons. Inline SVG should set
+   stroke="currentColor" and inherit this stroke width. */
+.icon {
+	width: 18px;
+	height: 18px;
+	stroke-width: 1.5;
+	stroke: currentColor;
+	fill: none;
+	flex: none;
+}
+.icon-sm {
+	width: 16px;
+	height: 16px;
+}
+.icon-lg {
+	width: 20px;
+	height: 20px;
+}
+
+/* ============================================================
+   1. TYPOGRAPHY HELPERS
+   ============================================================ */
+.h1 {
+	font-size: var(--fs-h1);
+	line-height: var(--lh-h1);
+	letter-spacing: var(--ls-h1);
+	font-weight: var(--fw-semibold);
+	color: var(--ink);
+}
+.h2 {
+	font-size: var(--fs-h2);
+	line-height: var(--lh-h2);
+	letter-spacing: var(--ls-h2);
+	font-weight: var(--fw-semibold);
+	color: var(--ink);
+}
+.h3 {
+	font-size: var(--fs-h3);
+	line-height: var(--lh-h3);
+	letter-spacing: var(--ls-h3);
+	font-weight: var(--fw-semibold);
+	color: var(--ink);
+}
+.text {
+	font-size: var(--fs-body);
+	line-height: var(--lh-body);
+	color: var(--ink);
+}
+.text-muted {
+	color: var(--ink-3);
+}
+.small {
+	font-size: var(--fs-small);
+	line-height: var(--lh-small);
+	color: var(--ink-3);
+}
+
+/* Eyebrow — signature mono, uppercase, tracked label above titles.
+   Use: section/page kicker. */
+.eyebrow {
+	display: inline-block;
+	font-family: var(--sans);
+	font-size: var(--fs-mono);
+	font-weight: var(--fw-medium);
+	letter-spacing: var(--ls-mono);
+	text-transform: uppercase;
+	color: var(--ink-3);
+}
+
+/* Mono utility text — codes, ids, timestamps, counts, metadata. */
+.mono {
+	font-family: var(--sans);
+	font-size: var(--fs-small);
+	color: var(--ink-2);
+	letter-spacing: 0;
+}
+
+/* ============================================================
+   2. BUTTONS
+   ------------------------------------------------------------
+   Variants: .btn-primary (red), .btn-secondary (dark),
+   .btn-tertiary (white outline), .btn-quiet (text),
+   .btn-destructive (outlined red — keeps red scarce).
+   Sizes: default 38px, .btn-sm 32px. Modifier: .btn-block.
+   ============================================================ */
+.btn {
+	--_h: 38px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: var(--_h);
+	padding: 0 16px;
+	border: 1px solid transparent;
+	border-radius: var(--r-btn);
+	font-family: var(--sans);
+	font-size: var(--fs-body);
+	font-weight: var(--fw-medium);
+	line-height: 1;
+	letter-spacing: -0.005em;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+	text-decoration: none;
+	transition:
+		background-color var(--dur) var(--ease),
+		border-color var(--dur) var(--ease),
+		color var(--dur) var(--ease),
+		box-shadow var(--dur) var(--ease);
+}
+.btn .icon {
+	width: 16px;
+	height: 16px;
+}
+
+.btn-sm {
+	--_h: 32px;
+	padding: 0 12px;
+	font-size: var(--fs-small);
+}
+.btn-block {
+	display: flex;
+	width: 100%;
+}
+
+.btn:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 var(--ring-w) var(--red-ring);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+	cursor: not-allowed;
+	opacity: 0.45;
+	box-shadow: none;
+}
+
+/* Primary — Cogent Red. The main CTA; use one per view. */
+.btn-primary {
+	background: var(--red);
+	border-color: var(--red);
+	color: var(--white);
+}
+.btn-primary:hover:not(:disabled) {
+	background: var(--red-press);
+	border-color: var(--red-press);
+}
+.btn-primary:active:not(:disabled) {
+	background: var(--red-press);
+	transform: translateY(0.5px);
+}
+
+/* Secondary / dark — near-black, for non-accent primary actions. */
+.btn-secondary {
+	background: var(--ink);
+	border-color: var(--ink);
+	color: var(--white);
+}
+.btn-secondary:hover:not(:disabled) {
+	background: #000;
+	border-color: #000;
+}
+.btn-secondary:active:not(:disabled) {
+	transform: translateY(0.5px);
+}
+
+/* Tertiary — white with hairline border. Neutral secondary action. */
+.btn-tertiary {
+	background: var(--white);
+	border-color: var(--line);
+	color: var(--ink);
+}
+.btn-tertiary:hover:not(:disabled) {
+	background: var(--surface);
+	border-color: #d4d4d8;
+}
+.btn-tertiary:active:not(:disabled) {
+	background: var(--surface-2);
+}
+
+/* Quiet — text only. Low-emphasis actions, toolbars. */
+.btn-quiet {
+	background: transparent;
+	border-color: transparent;
+	color: var(--ink-2);
+}
+.btn-quiet:hover:not(:disabled) {
+	background: var(--surface);
+	color: var(--ink);
+}
+.btn-quiet:active:not(:disabled) {
+	background: var(--line-2);
+}
+
+/* Destructive — OUTLINED red (not filled) so red stays scarce.
+   Fills red only on hover to confirm intent. */
+.btn-destructive {
+	background: var(--white);
+	border-color: var(--red);
+	color: var(--red);
+}
+.btn-destructive:hover:not(:disabled) {
+	background: var(--red);
+	color: var(--white);
+}
+.btn-destructive:active:not(:disabled) {
+	background: var(--red-press);
+	border-color: var(--red-press);
+	color: var(--white);
+}
+
+/* ---- Google sign-in button ----
+   Neutral white, hairline border, ~46px. The multicolour Google
+   "G" is the ONLY colour on it. Used on auth screens. */
+.btn-google {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	width: 100%;
+	height: 46px;
+	padding: 0 16px;
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-radius: var(--r-btn);
+	font-family: var(--sans);
+	font-size: var(--fs-body);
+	font-weight: var(--fw-medium);
+	color: var(--ink);
+	cursor: pointer;
+	transition:
+		background-color var(--dur) var(--ease),
+		border-color var(--dur) var(--ease),
+		box-shadow var(--dur) var(--ease);
+}
+.btn-google .g-mark {
+	width: 18px;
+	height: 18px;
+	flex: none;
+}
+.btn-google:hover:not(:disabled) {
+	background: var(--surface);
+	border-color: #d4d4d8;
+}
+.btn-google:active:not(:disabled) {
+	background: var(--surface-2);
+}
+.btn-google:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 var(--ring-w) var(--red-ring);
+}
+.btn-google:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+/* ============================================================
+   3. FORM FIELDS
+   ------------------------------------------------------------
+   Focus = red border + red ring. Required asterisk in red.
+   ============================================================ */
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.label {
+	font-size: var(--fs-small);
+	font-weight: var(--fw-medium);
+	color: var(--ink-2);
+}
+.label .req {
+	color: var(--red);
+	margin-left: 2px;
+}
+.field-hint {
+	font-size: var(--fs-small);
+	color: var(--ink-3);
+}
+.field-error {
+	font-size: var(--fs-small);
+	color: var(--red);
+}
+
+/* Shared control surface */
+.input,
+.select,
+.textarea {
+	width: 100%;
+	font-family: var(--sans);
+	font-size: var(--fs-body);
+	color: var(--ink);
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-radius: var(--r-field);
+	transition:
+		border-color var(--dur) var(--ease),
+		box-shadow var(--dur) var(--ease),
+		background-color var(--dur) var(--ease);
+}
+.input,
+.select {
+	height: 38px;
+	padding: 0 12px;
+}
+.textarea {
+	padding: 10px 12px;
+	min-height: 96px;
+	resize: vertical;
+	line-height: 1.5;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+	color: var(--ink-4);
+}
+
+.input:hover:not(:disabled),
+.select:hover:not(:disabled),
+.textarea:hover:not(:disabled) {
+	border-color: #d4d4d8;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus,
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+	outline: none;
+	border-color: var(--red);
+	box-shadow: 0 0 0 var(--ring-w) var(--red-ring);
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+	background: var(--surface);
+	color: var(--ink-4);
+	cursor: not-allowed;
+}
+
+/* Error state */
+.input.input-error,
+.select.input-error,
+.textarea.input-error {
+	border-color: var(--red);
+}
+.input.input-error:focus,
+.textarea.input-error:focus {
+	box-shadow: 0 0 0 var(--ring-w) var(--red-ring);
+}
+
+/* Select — custom chevron, suppress native arrow */
+.select {
+	appearance: none;
+	-webkit-appearance: none;
+	padding-right: 36px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371717A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 12px center;
+	cursor: pointer;
+}
+
+/* Search input — leading icon */
+.search {
+	position: relative;
+	display: block;
+}
+.search .search-icon {
+	position: absolute;
+	left: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 16px;
+	height: 16px;
+	stroke: var(--ink-3);
+	stroke-width: 1.5;
+	fill: none;
+	pointer-events: none;
+}
+.search .input {
+	padding-left: 36px;
+}
+
+/* Toggle switch */
+.switch {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	width: 40px;
+	height: 22px;
+	flex: none;
+	cursor: pointer;
+}
+.switch input {
+	position: absolute;
+	opacity: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	cursor: pointer;
+}
+.switch .track {
+	width: 40px;
+	height: 22px;
+	background: var(--line);
+	border-radius: var(--r-pill);
+	transition: background-color var(--dur) var(--ease);
+}
+.switch .thumb {
+	position: absolute;
+	left: 3px;
+	top: 3px;
+	width: 16px;
+	height: 16px;
+	background: var(--white);
+	border-radius: 50%;
+	box-shadow: var(--sh-1);
+	transition: transform var(--dur) var(--ease);
+}
+.switch input:checked ~ .track {
+	background: var(--red);
+}
+.switch input:checked ~ .thumb {
+	transform: translateX(18px);
+}
+.switch input:focus-visible ~ .track {
+	box-shadow: 0 0 0 var(--ring-w) var(--red-ring);
+}
+.switch input:disabled ~ .track {
+	opacity: 0.5;
+}
+.switch input:disabled {
+	cursor: not-allowed;
+}
+
+/* ============================================================
+   4. BADGES / STATUS PILLS
+   ------------------------------------------------------------
+   Mono, pill shape, optional leading dot. Statuses:
+   Active / Pending / Deactivated, etc.
+   ============================================================ */
+.badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 22px;
+	padding: 0 9px;
+	border: 1px solid transparent;
+	border-radius: var(--r-pill);
+	font-family: var(--sans);
+	font-size: 11px;
+	font-weight: var(--fw-medium);
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+}
+.badge .dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+	flex: none;
+}
+
+.badge-success {
+	color: var(--success);
+	background: var(--success-tint);
+	border-color: var(--success-line);
+}
+.badge-warning {
+	color: var(--warning);
+	background: var(--warning-tint);
+	border-color: var(--warning-line);
+}
+.badge-info {
+	color: var(--info);
+	background: var(--info-tint);
+	border-color: var(--info-line);
+}
+.badge-neutral {
+	color: var(--neutral);
+	background: var(--neutral-tint);
+	border-color: var(--neutral-line);
+}
+/* Red variant — reserved for true alerts only (red budget applies). */
+.badge-red {
+	color: var(--red);
+	background: var(--red-tint);
+	border-color: #f6cdd3;
+}
+
+/* ============================================================
+   5. TRI-STATE CONTROL — Inherit / Grant / Revoke
+   ------------------------------------------------------------
+   Segmented control for the permission editor.
+   Neutral when inherited, success-tinted granted, red-tinted revoked.
+   ============================================================ */
+.tristate {
+	display: inline-flex;
+	padding: 2px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--r-btn);
+	gap: 2px;
+}
+.tristate button {
+	appearance: none;
+	border: none;
+	background: transparent;
+	font-family: var(--sans);
+	font-size: 11px;
+	font-weight: var(--fw-medium);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--ink-3);
+	padding: 5px 12px;
+	border-radius: 6px;
+	cursor: pointer;
+	transition:
+		background-color var(--dur) var(--ease),
+		color var(--dur) var(--ease);
+}
+.tristate button:hover {
+	color: var(--ink);
+}
+.tristate button:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 var(--ring-w) var(--red-ring);
+}
+
+/* Active segments by semantic */
+.tristate button[aria-pressed="true"].seg-inherit {
+	background: var(--white);
+	color: var(--ink);
+	box-shadow: var(--sh-1);
+}
+.tristate button[aria-pressed="true"].seg-grant {
+	background: var(--success-tint);
+	color: var(--success);
+	box-shadow: inset 0 0 0 1px var(--success-line);
+}
+.tristate button[aria-pressed="true"].seg-revoke {
+	background: var(--red-tint);
+	color: var(--red);
+	box-shadow: inset 0 0 0 1px #f6cdd3;
+}
+
+/* ============================================================
+   6. TABLES
+   ------------------------------------------------------------
+   Mono uppercase headers on surface, hairline rows, row hover,
+   footer row for counts / pagination.
+   ============================================================ */
+.table-wrap {
+	border: 1px solid var(--line);
+	border-radius: var(--r-card);
+	overflow: hidden;
+	background: var(--white);
+}
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--fs-body);
+}
+
+.table thead th {
+	text-align: left;
+	background: var(--surface-2);
+	color: var(--ink-3);
+	font-family: var(--sans);
+	font-size: 11px;
+	font-weight: var(--fw-medium);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	padding: 11px 16px;
+	border-bottom: 1px solid var(--line);
+	white-space: nowrap;
+}
+.table tbody td {
+	padding: 13px 16px;
+	border-bottom: 1px solid var(--line-2);
+	color: var(--ink);
+	vertical-align: middle;
+}
+.table tbody tr:last-child td {
+	border-bottom: none;
+}
+.table tbody tr {
+	transition: background-color var(--dur-fast) var(--ease);
+}
+.table tbody tr:hover {
+	background: var(--surface);
+}
+/* Selected / highlighted row uses the faint red wash. */
+.table tbody tr.is-selected {
+	background: var(--red-tint);
+}
+
+.table tfoot td {
+	padding: 12px 16px;
+	background: var(--surface-2);
+	border-top: 1px solid var(--line);
+	color: var(--ink-3);
+	font-size: var(--fs-small);
+}
+.table-count {
+	font-family: var(--sans);
+	font-size: 11px;
+	letter-spacing: 0.04em;
+	color: var(--ink-3);
+}
+
+/* ============================================================
+   7. CARDS
+   ============================================================ */
+.card {
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-radius: var(--r-card);
+	box-shadow: var(--sh-1);
+	padding: 20px;
+}
+.card-lg {
+	border-radius: var(--r-card-lg);
+	padding: 24px;
+}
+.card-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+/* Stat card — mono uppercase label, large 600 number, small desc.
+   .stat-accent makes the NUMBER red (signal usage only). */
+.stat {
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-radius: var(--r-card);
+	box-shadow: var(--sh-1);
+	padding: 18px 20px;
+}
+.stat-label {
+	font-family: var(--sans);
+	font-size: 11px;
+	font-weight: var(--fw-medium);
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--ink-3);
+}
+.stat-value {
+	margin: 8px 0 2px;
+	font-size: 30px;
+	line-height: 1.1;
+	font-weight: var(--fw-semibold);
+	letter-spacing: -0.02em;
+	color: var(--ink);
+}
+.stat-accent .stat-value {
+	color: var(--red);
+}
+.stat-desc {
+	font-size: var(--fs-small);
+	color: var(--ink-3);
+}
+
+/* ============================================================
+   8. AVATARS — circular initials, muted neutral backgrounds
+   ============================================================ */
+.avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: var(--av-1);
+	color: var(--av-ink);
+	font-family: var(--sans);
+	font-weight: var(--fw-semibold);
+	letter-spacing: 0;
+	flex: none;
+	overflow: hidden;
+}
+.avatar-sm {
+	width: 28px;
+	height: 28px;
+	font-size: 11px;
+}
+.avatar-md {
+	width: 36px;
+	height: 36px;
+	font-size: 13px;
+}
+.avatar-lg {
+	width: 48px;
+	height: 48px;
+	font-size: 17px;
+}
+/* Muted neutral palette — never red */
+.av-1 {
+	background: var(--av-1);
+}
+.av-2 {
+	background: var(--av-2);
+}
+.av-3 {
+	background: var(--av-3);
+}
+.av-4 {
+	background: var(--av-4);
+}
+.av-5 {
+	background: var(--av-5);
+}
+
+/* ============================================================
+   9. APP SHELL — staff portal frame
+   ------------------------------------------------------------
+   Fixed ~236px dark sidebar + sticky top bar.
+   Sidebar collapses to a hamburger drawer under ~860px.
+   ============================================================ */
+.app {
+	display: grid;
+	grid-template-columns: var(--sidebar-w) 1fr;
+	min-height: 100vh;
+}
+
+/* ---- Sidebar ---- */
+.sidebar {
+	position: fixed;
+	inset: 0 auto 0 0;
+	width: var(--sidebar-w);
+	background: var(--ink);
+	color: #e7e7ea;
+	display: flex;
+	flex-direction: column;
+	z-index: 40;
+}
+.sidebar-brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: var(--topbar-h);
+	padding: 0 18px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	flex: none;
+}
+.brand-lockup {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+}
+.brand-mark {
+	width: 26px;
+	height: 26px;
+	border-radius: 7px;
+	background: var(--red);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--white);
+	font-family: var(--sans);
+	font-weight: var(--fw-semibold);
+	font-size: 13px;
+	flex: none;
+}
+.brand-name {
+	font-weight: var(--fw-semibold);
+	font-size: 15px;
+	letter-spacing: -0.01em;
+	color: var(--white);
+}
+
+.sidebar-nav {
+	flex: 1;
+	overflow-y: auto;
+	padding: 14px 12px;
+}
+.nav-group {
+	margin-bottom: 18px;
+}
+.nav-group-label {
+	font-family: var(--sans);
+	font-size: 10.5px;
+	font-weight: var(--fw-medium);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, 0.38);
+	padding: 0 10px;
+	margin-bottom: 6px;
+}
+.nav-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px;
+	margin: 1px 0;
+	border-radius: 8px;
+	border-left: 2px solid transparent;
+	color: rgba(255, 255, 255, 0.72);
+	font-size: var(--fs-body);
+	font-weight: var(--fw-medium);
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color var(--dur-fast) var(--ease),
+		color var(--dur-fast) var(--ease);
+}
+.nav-item .icon {
+	width: 18px;
+	height: 18px;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	fill: none;
+}
+.nav-item:hover {
+	background: rgba(255, 255, 255, 0.06);
+	color: var(--white);
+}
+.nav-item:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 var(--ring-w) var(--red-ring);
+}
+/* Active — red left border + faint red tint */
+.nav-item.is-active {
+	background: rgba(239, 35, 60, 0.14);
+	border-left-color: var(--red);
+	color: var(--white);
+}
+.nav-item.is-active .icon {
+	stroke: var(--red);
+}
+
+.sidebar-footer {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 14px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.sidebar-footer .user-meta {
+	min-width: 0;
+}
+.sidebar-footer .user-name {
+	font-size: var(--fs-small);
+	font-weight: var(--fw-medium);
+	color: var(--white);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.sidebar-footer .user-role {
+	font-family: var(--sans);
+	font-size: 10.5px;
+	letter-spacing: 0.04em;
+	color: rgba(255, 255, 255, 0.45);
+}
+
+/* ---- Main column ---- */
+.app-main {
+	grid-column: 2;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	background: var(--surface);
+}
+
+/* ---- Top bar ---- */
+.topbar {
+	position: sticky;
+	top: 0;
+	z-index: 30;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	height: var(--topbar-h);
+	padding: 0 24px;
+	background: var(--white);
+	border-bottom: 1px solid var(--line);
+}
+.breadcrumb {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--sans);
+	font-size: 12px;
+	letter-spacing: 0.02em;
+	color: var(--ink-3);
+}
+.breadcrumb .crumb-sep {
+	color: var(--ink-4);
+}
+.breadcrumb .crumb-current {
+	color: var(--ink);
+}
+
+.topbar-actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+.icon-btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--ink-2);
+	cursor: pointer;
+	transition:
+		background-color var(--dur-fast) var(--ease),
+		color var(--dur-fast) var(--ease);
+}
+.icon-btn .icon {
+	width: 18px;
+	height: 18px;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	fill: none;
+}
+.icon-btn:hover {
+	background: var(--surface);
+	color: var(--ink);
+}
+.icon-btn:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 var(--ring-w) var(--red-ring);
+}
+/* Notification indicator dot */
+.icon-btn .indicator {
+	position: absolute;
+	top: 7px;
+	right: 7px;
+	width: 7px;
+	height: 7px;
+	background: var(--red);
+	border: 1.5px solid var(--white);
+	border-radius: 50%;
+}
+
+.app-content {
+	padding: 28px 24px;
+	max-width: var(--content-max);
+	width: 100%;
+}
+
+/* ---- Hamburger (hidden on desktop) ---- */
+.nav-toggle {
+	display: none;
+}
+.scrim {
+	display: none;
+}
+
+/* ---- Responsive: sidebar → drawer under 860px ---- */
+@media (max-width: 860px) {
+	.app {
+		grid-template-columns: 1fr;
+	}
+	.app-main {
+		grid-column: 1;
+	}
+	.nav-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 36px;
+		height: 36px;
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		background: var(--white);
+		color: var(--ink);
+		cursor: pointer;
+	}
+	.nav-toggle:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 var(--ring-w) var(--red-ring);
+	}
+	.sidebar {
+		transform: translateX(-100%);
+		transition: transform var(--dur) var(--ease);
+		box-shadow: var(--sh-pop);
+	}
+	.app.nav-open .sidebar {
+		transform: translateX(0);
+	}
+	.app.nav-open .scrim {
+		display: block;
+		position: fixed;
+		inset: 0;
+		background: rgba(3, 3, 3, 0.42);
+		z-index: 35;
+	}
+}
+
+/* ============================================================
+   10. AUTH SPLIT LAYOUT
+   ------------------------------------------------------------
+   Two-column full-height shell: branded aside + form side.
+   Collapses to single column on mobile. Aside content is a
+   slot — filled in the auth screen prompt later.
+   ============================================================ */
+.auth {
+	display: grid;
+	grid-template-columns: 1.05fr 1fr;
+	min-height: 100vh;
+}
+.auth-aside {
+	background: var(--black);
+	color: var(--white);
+	padding: 48px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+.auth-form-side {
+	background: var(--white);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 48px 24px;
+}
+.auth-form {
+	width: 100%;
+	max-width: 380px;
+}
+
+@media (max-width: 820px) {
+	.auth {
+		grid-template-columns: 1fr;
+	}
+	.auth-aside {
+		display: none;
+	} /* aside hidden on small screens */
+	.auth-form-side {
+		min-height: 100vh;
+	}
+}
+
+/* ============================================================
+   11. TWO-STEP CONFIRMATION MODAL
+   ------------------------------------------------------------
+   Destructive-action pattern. Step 1 dialog → step 2 explicit
+   final confirm. Every destructive action in CATS uses this.
+   ============================================================ */
+.modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(3, 3, 3, 0.45);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	z-index: 60;
+}
+.modal {
+	width: 100%;
+	max-width: 440px;
+	background: var(--white);
+	border: 1px solid var(--line);
+	border-radius: var(--r-card-lg);
+	box-shadow: var(--sh-pop);
+	overflow: hidden;
+}
+.modal-body {
+	padding: 24px;
+}
+.modal-icon {
+	width: 40px;
+	height: 40px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 10px;
+	background: var(--red-tint);
+	color: var(--red);
+	margin-bottom: 14px;
+}
+.modal-icon .icon {
+	width: 20px;
+	height: 20px;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	fill: none;
+}
+.modal-title {
+	margin: 0 0 6px;
+	font-size: var(--fs-h2);
+	font-weight: var(--fw-semibold);
+	letter-spacing: -0.015em;
+	color: var(--ink);
+}
+.modal-text {
+	margin: 0;
+	font-size: var(--fs-body);
+	color: var(--ink-3);
+	line-height: 1.55;
+}
+
+/* Step-2 confirmation prompt (typed/explicit final confirm) */
+.modal-confirm-row {
+	margin-top: 16px;
+}
+.modal-step-meta {
+	font-family: var(--sans);
+	font-size: 11px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--ink-4);
+	margin-bottom: 10px;
+}
+.modal-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	padding: 16px 24px;
+	background: var(--surface-2);
+	border-top: 1px solid var(--line);
+}
+
+/* Step visibility helper: toggle .is-step-2 on .modal */
+.modal .step-2 {
+	display: none;
+}
+.modal.is-step-2 .step-1 {
+	display: none;
+}
+.modal.is-step-2 .step-2 {
+	display: block;
+}
+
+/* ============================================================
+   MOTION — respect reduced-motion preference
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+		scroll-behavior: auto !important;
+	}
+}
